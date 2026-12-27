@@ -1,0 +1,64 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "consentiq"
+dynamic = ["version"]
+description = "Server-side Python SDK for ConsentIQ: record consent, check it, and send and verify webhooks"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "IQWorks" }]
+requires-python = ">=3.11"
+dependencies = []
+keywords = ["consent", "consentiq", "dpdp", "gdpr", "pdpl", "privacy", "webhooks"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://github.com/iqworksai/consentiq-python"
+Repository = "https://github.com/iqworksai/consentiq-python"
+Issues = "https://github.com/iqworksai/consentiq-python/issues"
+
+[dependency-groups]
+dev = ["build==1.6.1", "pytest==9.2.0", "ruff==0.17.8"]
+
+[tool.hatch.version]
+path = "src/consentiq/_version.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/consentiq"]
+exclude = ["src/consentiq/generated/.generated-manifest"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/consentiq", "README.md", "LICENSE"]
+exclude = [".gitignore", "src/consentiq/generated/.generated-manifest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+src = ["src", "tests"]
+extend-exclude = ["src/consentiq/generated"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "S", "N"]
+ignore = ["S101"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S105", "S106"]
