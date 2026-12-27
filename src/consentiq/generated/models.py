@@ -234,7 +234,7 @@ class ConsentCreatedEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["consent.created"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -420,7 +420,7 @@ class ConsentUpdatedEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["consent.updated"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -444,7 +444,7 @@ class ConsentWebhookEvent(TypedDict):
     source: Literal["iqworks"]
     #: The event type. Kept a string so a receiver built today still parses an event type added later.
     type: str
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -467,7 +467,7 @@ class ConsentWithdrawnEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["consent.withdrawn"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -550,7 +550,7 @@ class DsrAssignedEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["dsr.assigned"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -573,7 +573,7 @@ class DsrCreatedEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["dsr.created"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -596,7 +596,7 @@ class DsrOverdueEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["dsr.overdue"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -619,7 +619,7 @@ class DsrStatusChangedEvent(TypedDict):
     sent_at: str
     source: Literal["iqworks"]
     type: Literal["dsr.status_changed"]
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
@@ -643,7 +643,7 @@ class DsrWebhookEvent(TypedDict):
     source: Literal["iqworks"]
     #: The event type. Kept a string so a receiver built today still parses an event type added later.
     type: str
-    #: The webhook contract version, 2026-09-10 today.
+    #: The webhook contract version, a date in YYYY-MM-DD form. A new version is announced when the contract changes.
     version: str
 
 
