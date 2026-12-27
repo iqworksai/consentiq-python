@@ -1,0 +1,72 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ruff==0.17.8 build==1.6.1
+      - run: ruff check .
+      - run: ruff format --check .
+      - name: Build the sdist and wheel
+        run: python -m build
+
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      # Switch ref to the v0.1.0 tag once consentiq-sdk-tests publishes it.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: iqworksai/consentiq-sdk-tests
+          ref: 580ae2818dc65ccea783eba52d450df361274923
+          path: consentiq-sdk-tests
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e . pytest==9.2.0
+      - run: python -m pytest
+        env:
+          CONSENTIQ_SDK_VECTORS: consentiq-sdk-tests/vectors/vectors.json
+      - name: The vector test fails on a wrong expected value
+        if: matrix.python-version == '3.12'
+        run: |
+          jq '.identityToken.sign[0].expected |= (.[:-1] + (if endswith("0") then "1" else "0" end))' \
+            consentiq-sdk-tests/vectors/vectors.json > "$RUNNER_TEMP/broken-vectors.json"
+          if CONSENTIQ_SDK_VECTORS="$RUNNER_TEMP/broken-vectors.json" python -m pytest tests/test_vectors.py -q; then
+            echo "The vector test passed against a broken vector" >&2
+            exit 1
+          fi
+
+  test:
+    if: always()
+    needs: [lint, tests]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Every job passed
+        env:
+          LINT: ${{ needs.lint.result }}
+          TESTS: ${{ needs.tests.result }}
+        run: |
+          echo "lint: $LINT, tests: $TESTS"
+          test "$LINT" = success && test "$TESTS" = success
